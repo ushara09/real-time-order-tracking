@@ -23,7 +23,7 @@ public class OrderController {
     public ResponseEntity<OrderResponse> createOrder(
             @Valid @RequestBody OrderRequest request) {
 
-        Order order = orderService.createOrder(request.getCustomerId());
+        Order order = orderService.createOrder(request);
 
         OrderResponse response = mapToResponse(order);
 
@@ -44,6 +44,7 @@ public class OrderController {
         OrderResponse response = new OrderResponse();
         response.setId(order.getId());
         response.setCustomerId(order.getCustomerId());
+        response.setTotal(order.getTotalAmount());
         response.setStatus(order.getStatus());
         response.setCreatedAt(order.getCreatedAt());
         return response;

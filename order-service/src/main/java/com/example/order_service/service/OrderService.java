@@ -22,9 +22,10 @@ public class OrderService {
         this.eventProducer = eventProducer;
     }
 
-    public Order createOrder(String customerId){
+    public Order createOrder(OrderRequest request){
         Order order = new Order();
-        order.setCustomerId(customerId);
+        order.setCustomerId(request.getCustomerId());
+        order.setTotalAmount(request.getTotalAmount());
         order.setStatus("CREATED");
         order.setCreatedAt(LocalDateTime.now());
 

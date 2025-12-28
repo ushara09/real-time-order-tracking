@@ -15,5 +15,6 @@ import java.math.BigDecimal;
 public class OrderRequest {
     @NotBlank(message = "customerId must not be empty")
     private String customerId;
+    private BigDecimal totalAmount;
 }
 
